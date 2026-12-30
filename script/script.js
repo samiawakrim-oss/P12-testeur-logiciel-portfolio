@@ -1,106 +1,96 @@
-// Function to add the "navbarDark" class to the navbar on scroll
+// Fond sombre sur le menu quand on descend
 function handleNavbarScroll() {
-    const header = document.querySelector(".navbar");
-    window.onscroll = function () {
-        const top = window.scrollY;
-        if (top >= 100) {
-            header.classList.add("navbarDark");
-        } else {
-            header.classList.remove("navbarDark");
-        }
-    };
+    const navbar = document.querySelector(".navbar");
+    window.addEventListener("scroll", () => {
+        navbar.classList.toggle("navbarDark", window.scrollY >= 100);
+    });
 }
 
-// Function to handle navbar collapse on small devices after a click
+// Sur mobile, fermer le menu après un clic
 function handleNavbarCollapse() {
-    const navLinks = document.querySelectorAll(".nav-item");
-    const menuToggle = document.getElementById("navbarSupportedContent");
-
-    navLinks.forEach((link) => {
+    const menu = document.getElementById("navbarSupportedContent");
+    document.querySelectorAll(".nav-link").forEach((link) => {
         link.addEventListener("click", () => {
-            new bootstrap.Collapse(menuToggle).toggle();
+            if (menu.classList.contains("show")) {
+                bootstrap.Collapse.getOrCreateInstance(menu).hide();
+            }
         });
     });
 }
 
-// Function to dynamically create HTML elements from the JSON file
-function createSkillsFromJSON() {
-    const container = document.querySelector("#skills .container");
-    let row = document.createElement("div");
+// Une seule fonction pour créer toutes les cartes pour éviter de dupliquer le code.
+function createCards(file, selector, template) {
+    const row = document.createElement("div");
     row.classList.add("row");
+    document.querySelector(selector).appendChild(row);
 
-    // Load the JSON file
-    fetch("data/skills.json")
+    fetch(file)
         .then((response) => response.json())
         .then((data) => {
-            // Iterate through the JSON data and create HTML elements
-            data.forEach((item, index) => {
-                const card = document.createElement("div");
-                card.classList.add("col-lg-4", "mt-4");
-                card.innerHTML = `
-                    <div class="card skillsText">
-                        <div class="card-body">
-                            <img src="./images/${item.image}" />
-                            <h4 class="card-title mt-3">${item.title}</h4>
-                            <p class="card-text mt-3">${item.text}</p>
-                        </div>
-                    </div>
-                `;
-
-                // Append the card to the current row
-                row.appendChild(card);
-
-                // If the index is a multiple of 3 or it's the last element, create a new row
-                if ((index + 1) % 3 === 0 || index === data.length - 1) {
-                    container.appendChild(row);
-                    row = document.createElement("div");
-                    row.classList.add("row");
-                }
+            data.forEach((item) => {
+                const column = document.createElement("div");
+                column.classList.add("col-lg-4", "mt-4");
+                column.innerHTML = template(item);
+                row.appendChild(column);
             });
         });
 }
-// Function to dynamically create HTML elements from the JSON file
-function createPortfolioFromJSON() {
-    const container = document.querySelector("#portfolio .container");
-    let row = document.createElement("div");
-    row.classList.add("row");
 
-    // Load the JSON file
-    fetch("data/portfolio.json")
-        .then((response) => response.json())
-        .then((data) => {
-            // Iterate through the JSON data and create HTML elements
-            data.forEach((item, index) => {
-                const card = document.createElement("div");
-                card.classList.add("col-lg-4", "mt-4");
-                card.innerHTML = `
-                    <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/${item.image}" style="width:100%">
-                    <div class="card-body">
-                        <h4 class="card-title">${item.title}</h4>
-                        <p class="card-text">${item.text}</p>
-                        <div class="text-center">
-                            <a href="${item.link}" class="btn btn-success">Lien</a>
-                        </div>
-                    </div>
+function skillCard(item) {
+    return `
+        <div class="card skillsText h-100">
+            <div class="card-body">
+                <img src="images/${item.image}" alt="Illustration : ${item.title}" width="200" height="150" loading="lazy">
+                <h3 class="card-title h4 mt-3">${item.title}</h3>
+                <p class="card-text mt-3">${item.text}</p>
+            </div>
+        </div>`;
+}
+
+function projectCard(item) {
+    const links = item.links || [
+        {
+            label: item.linkLabel || "Voir le projet",
+            url: item.link
+        }
+    ];
+
+    const menuItems = links
+        .map((link) => `
+            <li>
+                <a class="dropdown-item" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>
+            </li>`)
+        .join("");
+
+    const action = links.length > 1
+        ? `
+            <div class="dropdown">
+                <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Voir les livrables du projet
+                </button>
+                <ul class="dropdown-menu">
+                    ${menuItems}
+                </ul>
+            </div>`
+        : `
+            <a href="${links[0].url}" class="btn btn-success" target="_blank" rel="noopener noreferrer">
+                ${links[0].label}
+            </a>`;
+
+    return `
+        <div class="card project-card h-100">
+            <img class="card-img-top" src="images/${item.image}" alt="Aperçu du projet ${item.title}" width="728" height="285" loading="lazy">
+            <div class="card-body d-flex flex-column">
+                <h3 class="card-title h4">${item.title}</h3>
+                <p class="card-text">${item.text}</p>
+                <div class="mt-auto pt-2 text-center">
+                    ${action}
                 </div>
-                `;
-
-                // Append the card to the current row
-                row.apendChild(card);
-
-                // If the index is a multiple of 3 or it's the last element, create a new row
-                if ((index + 1) % 3 === 0 || index === data.length - 1) {
-                    container.appendChild(row);
-                    row = document.createElement("div");
-                    row.classList.add("row");
-                }
-            });
-        });
+            </div>
+        </div>`;
 }
 
-// Call the functions to execute the code
 handleNavbarScroll();
 handleNavbarCollapse();
-createSkillsFromJSON();
-createPortfolioFromJSON();
+createCards("data/skills.json", "#skills .container", skillCard);
+createCards("data/portfolio.json", "#portfolio .container", projectCard);

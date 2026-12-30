@@ -1,20 +1,51 @@
 [
     {
-        "image": "image1.png",
-        "title": "Booki",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "link": "#"
+        "image": "eco.webp",
+        "title": "Eco Bliss Bath",
+        "text": "Automatisation des tests d’une boutique en ligne avec Cypress : API, connexion, panier, failles XSS et bilan de campagne.",
+        "links": [
+            {
+                "label": "Code source",
+                "url": "https://github.com/samiawakrim-oss/Eco-Bliss-Bath-V2"
+            },
+            {
+                "label": "Lire le bilan",
+                "url": "documents/bilan-eco-bliss-bath.pdf"
+            }
+        ]
     },
     {
-        "image": "image2.png",
-        "title": "Mon Vieux grimoire",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "link": "#"
+        "image": "tomsen.webp",
+        "title": "TOMSEN",
+        "text": "Stratégie de test et cahier de recette : revue d’exigences, analyse de la criticité, planification des sprints et non-régression.",
+        "links": [
+            {
+                "label": "Revue d’exigences (Excel)",
+                "url": "documents/revue-exigences-tomsen.xlsx"
+            },
+            {
+                "label": "Stratégie de test",
+                "url": "documents/strategie-test-tomsen.pdf"
+            },
+            {
+                "label": "Cahier de recette (Excel)",
+                "url": "documents/cahier-recette-tomsen.xlsx"
+            }
+        ]
     },
     {
-        "image": "image3.png",
-        "title": "Kasa",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "link": "#"
+        "image": "724events.webp",
+        "title": "724events",
+        "text": "Campagne de tests complète : cahier de recette, tests exploratoires, analyse d’anomalies avec Swagger, tickets Jira et bilan NO GO.",
+        "links": [
+            {
+                "label": "Lire le bilan",
+                "url": "documents/bilan-campagne-724events.pdf"
+            },
+            {
+                "label": "Cahier de recette",
+                "url": "https://app.notion.com/p/0c977eb04b25827aacb4014df58a7f9f?v=d9f77eb04b258213a9da889b1afcf842&source=copy_link"
+            }
+        ]
     }
 ]

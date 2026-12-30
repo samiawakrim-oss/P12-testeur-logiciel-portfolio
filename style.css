@@ -1,4 +1,10 @@
 /******* GENERAL *******/
+:root {
+    --bleu-nuit: #14123a;
+    --violet: #4b3fb5;
+    --violet-fonce: #372d8c;
+}
+
 /* spacing on all sections */
 #about,
 #skills,
@@ -7,36 +13,52 @@
     margin-top: 4rem;
     padding-top: 4rem;
 }
+
 #about h2,
 #skills h2,
 #portfolio h2,
 #contact h2 {
     margin-bottom: 3rem;
+    color: var(--bleu-nuit);
 }
+
 #contact {
     padding-bottom: 4rem;
 }
 
-/* display background dark color on navbar scroll */
+/******* NAVBAR *******/
+.navbarScroll,
 .navbarScroll.navbarDark {
-    background-color: #5b5b5b;
+    background-color: var(--bleu-nuit);
 }
 
-/* hero background image */
+.navbar-dark .navbar-nav .nav-link {
+    color: #ffffff;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: #d9d4ff;
+}
+
+/******* HERO *******/
 .bgimage {
     height: 100vh;
     max-height: 900px;
-    background: url("images/image1.jpg");
+    background-image: url("images/fond.webp");
     background-size: cover;
+    background-position: center;
     position: relative;
 }
-/* text css above hero image*/
+
 .hero_title {
     font-size: 4.5rem;
 }
+
 .hero_desc {
     font-size: 2rem;
 }
+
 .hero-text {
     text-align: center;
     position: absolute;
@@ -44,58 +66,147 @@
     left: 50%;
     transform: translate(-50%, -50%);
     color: white;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    width: 90%;
 }
 
-/* about */
+@media (max-width: 768px) {
+    .hero_title {
+        font-size: 2.5rem;
+    }
+
+    .hero_desc {
+        font-size: 1.25rem;
+    }
+}
+
+/******* ABOUT *******/
 .imageAboutPage {
     width: 100%;
-}
-.imageAboutPage {
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
     border-radius: 50%;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
-/* skills */
+/******* SKILLS *******/
 .skillsText.card {
-    height: 350px;
-    cursor: pointer;
+    min-height: 350px;
 }
+
 .skillsText img {
     width: 100%;
     height: 150px;
     object-fit: contain;
 }
+
 #skills p {
     text-align: center;
 }
+
 .skillsIcon {
     font-size: 36px;
     text-align: center;
     width: 100%;
 }
+
 .card-title {
     text-align: center;
 }
+
 .card:hover .skillsIcon {
-    color: #008000;
-}
-.skillsText:hover {
-    border: 1px solid #008000;
+    color: var(--violet);
 }
 
-/* portfolio */
+.skillsText:hover {
+    border: 1px solid var(--violet);
+    box-shadow: 0 4px 16px rgba(20, 18, 58, 0.12);
+}
+
+/******* PORTFOLIO *******/
 #portfolio p {
     text-align: center;
 }
 
-/* contact */
+#portfolio .card {
+    height: 100%;
+}
+
+#portfolio .card-img-top {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 828 / 400;
+}
+
+.btn-success:focus {
+    box-shadow: 0 0 0 0.25rem rgba(75, 63, 181, 0.5);
+}
+
+/******* BUTTONS *******/
+.btn-success {
+    background-color: var(--violet);
+    border-color: var(--violet);
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active {
+    background-color: var(--violet-fonce);
+    border-color: var(--violet-fonce);
+}
+
+/******* CONTACT *******/
 .contactColumn {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
-.contactColumn i {
-    color: #198754;
+
+/* Couleurs des logos */
+.contactColumn .fa-envelope {
+    color: #EA4335;
 }
 
-/* footer */
+.contactColumn .fa-linkedin-in {
+    color: #0A66C2;
+}
+
+.contactColumn .fa-github {
+    color: #181717;
+}
+
+/* Couleur des liens */
+#contact a {
+    color: var(--violet);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#contact a:hover,
+#contact a:focus {
+    color: var(--violet-fonce);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#contact a:focus-visible {
+    outline: 3px solid rgba(75, 63, 181, 0.35);
+    outline-offset: 3px;
+}
+
+.dropdown-menu {
+    border-color: #ddd6fe;
+    box-shadow: 0 8px 24px rgba(20, 18, 58, 0.14);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #ece9ff;
+    color: var(--bleu-nuit);
+}
+
+.project-card .card-body .mt-auto {
+    display: flex;
+    justify-content: center;
+}
